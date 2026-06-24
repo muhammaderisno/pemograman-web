@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kalkulator</title>
+</head>
+<body>
+
+<input type="number" id="angka1">
+
+<input type="number" id="angka2">
+
+<select id="operator">
+<option>+</option>
+<option>-</option>
+<option>*</option>
+<option>/</option>
+</select>
+
+<button onclick="hitung()">
+Hitung
+</button>
+
+<p id="hasil"></p>
+
+<script>
+
+function hitung(){
+
+let a = Number(
+document.getElementById("angka1").value
+);
+
+let b = Number(
+document.getElementById("angka2").value
+);
+
+let op =
+document.getElementById("operator").value;
+
+let hasil;
+
+if(op === "+")
+    hasil = a + b;
+
+else if(op === "-")
+    hasil = a - b;
+
+else if(op === "*")
+    hasil = a * b;
+
+else if(op === "/"){
+
+    if(b === 0){
+        alert("Tidak bisa dibagi nol!");
+        return;
+    }
+
+    hasil = a / b;
+}
+
+document.getElementById("hasil").innerHTML =
+"Hasil : " + hasil;
+
+}
+
+</script>
+
+</body>
+</html>

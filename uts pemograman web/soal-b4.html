@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Data Mahasiswa</title>
+
+<style>
+
+table{
+    border-collapse: collapse;
+}
+
+td,th{
+    border:1px solid black;
+    padding:8px;
+}
+
+.merah{
+    background:pink;
+}
+
+.hijau{
+    background:lightgreen;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Data Mahasiswa</h2>
+
+<table id="tabel">
+
+<tr>
+<th>NIM</th>
+<th>Nama</th>
+<th>IPK</th>
+</tr>
+
+</table>
+
+<p id="rata"></p>
+
+<script>
+
+let mahasiswa = [
+
+{
+nim:"22001",
+nama:"Andi",
+ipk:3.8
+},
+
+{
+nim:"22002",
+nama:"Budi",
+ipk:2.7
+},
+
+{
+nim:"22003",
+nama:"Citra",
+ipk:3.6
+},
+
+{
+nim:"22004",
+nama:"Dina",
+ipk:3.1
+}
+
+];
+
+let tabel =
+document.getElementById("tabel");
+
+let total = 0;
+
+mahasiswa.forEach(function(m){
+
+let row = tabel.insertRow();
+
+if(m.ipk < 3.0){
+row.classList.add("merah");
+}
+
+if(m.ipk >= 3.5){
+row.classList.add("hijau");
+}
+
+row.insertCell().innerHTML = m.nim;
+row.insertCell().innerHTML = m.nama;
+row.insertCell().innerHTML = m.ipk;
+
+total += m.ipk;
+
+});
+
+document.getElementById("rata").innerHTML =
+"Rata-rata IPK : " +
+(total/mahasiswa.length).toFixed(2);
+
+</script>
+
+</body>
+</html>
